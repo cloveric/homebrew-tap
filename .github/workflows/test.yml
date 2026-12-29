@@ -2,23 +2,36 @@ name: Test
 on:
   push:
     branches: [main]
+    paths: ["Casks/**", "Formula/**", ".github/**"]
   pull_request:
   workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: test-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  HOMEBREW_NO_AUTO_UPDATE: 1
+  HOMEBREW_GITHUB_API_TOKEN: ${{ github.token }}
 jobs:
-  mac:
-    runs-on: macos-15
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-14, macos-15, macos-26, ubuntu-24.04, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
-      - name: Install, open and remove QingYu
-        env:
-          HOMEBREW_NO_AUTO_UPDATE: 1
-          HOMEBREW_GITHUB_API_TOKEN: ${{ github.token }}
+      - name: Add this tap
         run: |
+          [ "$RUNNER_OS" = macOS ] || eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
+          echo "$(brew --prefix)/bin" >> "$GITHUB_PATH"
           mkdir -p "$(brew --repository)/Library/Taps/cloveric"
           cp -R "$PWD" "$(brew --repository)/Library/Taps/cloveric/homebrew-tap"
           brew trust cloveric/tap 2>/dev/null || true
+      - name: The Mac app installs, opens for the system and goes away again
+        if: runner.os == 'macOS'
+        run: |
           brew style Casks
           brew audit --cask --online cloveric/tap/tarovoice
           brew install --cask cloveric/tap/tarovoice
@@ -27,3 +40,11 @@ jobs:
           plutil -extract CFBundleShortVersionString raw /Applications/QingYu.app/Contents/Info.plist
           brew uninstall --cask tarovoice
           test ! -e /Applications/QingYu.app
+      - name: The command line installs, runs and goes away again
+        run: |
+          # The formula comes with the first release that has a Linux package.
+          [ -f Formula/tarovoice-cli.rb ] || exit 0
+          brew style Formula
+          brew install cloveric/tap/tarovoice-cli
+          brew test cloveric/tap/tarovoice-cli
+          brew uninstall tarovoice-cli
