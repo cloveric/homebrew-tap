@@ -2,8 +2,7 @@ cask "tarovoice" do
   version "0.12.1"
   sha256 "5866f38e6567ba678bc7e4e0c8f622ab2bdc7151be689d2eb7fd3989afc0464f"
 
-  url "https://github.com/cloveric/tarovoice/releases/download/v#{version}/QingYu-v#{version}-arm64.dmg",
-      verified: "github.com/cloveric/tarovoice/"
+  url "https://github.com/cloveric/tarovoice/releases/download/v#{version}/QingYu-v#{version}-arm64.dmg"
   name "QingYu"
   name "清语"
   desc "Voice typing that runs on your own computer and tidies up what you say"
