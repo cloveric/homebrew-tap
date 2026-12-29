@@ -25,7 +25,7 @@ arm64=$(sum "QingYu-CLI-v$version-linux-arm64.tar.gz")
 mkdir -p Formula
 cat > Formula/tarovoice-cli.rb <<EOF
 class TarovoiceCli < Formula
-  desc "Voice typing from the command line, with local speech recognition"
+  desc "Voice typing with local speech recognition"
   homepage "https://github.com/cloveric/tarovoice"
   version "$version"
   license "Apache-2.0"
@@ -37,8 +37,10 @@ class TarovoiceCli < Formula
 
   on_macos do
     depends_on arch: :arm64
-    url "$base/QingYu-CLI-v$version-macos-arm64.zip"
-    sha256 "$mac"
+    on_arm do
+      url "$base/QingYu-CLI-v$version-macos-arm64.zip"
+      sha256 "$mac"
+    end
   end
 
   on_linux do
@@ -61,7 +63,7 @@ class TarovoiceCli < Formula
   end
 
   test do
-    assert_match version.to_s, shell_output("#{bin}/qingyu-cli --version")
+    assert_match "GitHub", shell_output("#{bin}/qingyu-cli --data-dir #{testpath} format 'Git Hub'")
   end
 end
 EOF
