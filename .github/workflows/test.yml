@@ -18,7 +18,7 @@ jobs:
           mkdir -p "$(brew --repository)/Library/Taps/cloveric"
           cp -R "$PWD" "$(brew --repository)/Library/Taps/cloveric/homebrew-tap"
           brew trust cloveric/tap 2>/dev/null || true
-          brew style cloveric/tap
+          brew style Casks
           brew audit --cask --online cloveric/tap/tarovoice
           brew install --cask cloveric/tap/tarovoice
           codesign --verify --deep --strict /Applications/QingYu.app
