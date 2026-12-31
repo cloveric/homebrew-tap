@@ -1,6 +1,6 @@
 cask "tarovoice" do
-  version "0.14.0"
-  sha256 "bae95c5c00bdca8c7554ba2af905f014e9d5c0a573cddb180a37c61468bf596c"
+  version "0.15.0"
+  sha256 "89b6dac57f0b4049d980ab5d50b54bcd867c055ba3fa1e9cb61dc945d3bd2584"
 
   url "https://github.com/cloveric/tarovoice/releases/download/v#{version}/QingYu-v#{version}-arm64.dmg"
   name "QingYu"

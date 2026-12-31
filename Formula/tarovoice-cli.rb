@@ -1,7 +1,7 @@
 class TarovoiceCli < Formula
   desc "Voice typing with local speech recognition"
   homepage "https://github.com/cloveric/tarovoice"
-  version "0.14.0"
+  version "0.15.0"
   license "Apache-2.0"
 
   livecheck do
@@ -12,26 +12,26 @@ class TarovoiceCli < Formula
   on_macos do
     depends_on arch: :arm64
     on_arm do
-      url "https://github.com/cloveric/tarovoice/releases/download/v0.14.0/QingYu-CLI-v0.14.0-macos-arm64.zip"
-      sha256 "22a15bd568f3c72a3a01247db6d49ea38da44496d3d9fead2a87ef6e3aff2d23"
+      url "https://github.com/cloveric/tarovoice/releases/download/v0.15.0/QingYu-CLI-v0.15.0-macos-arm64.zip"
+      sha256 "509824913767f96b489d91d5d5169166208b90358fdb31e72b380afb63c06405"
     end
   end
 
   on_linux do
     on_intel do
-      url "https://github.com/cloveric/tarovoice/releases/download/v0.14.0/QingYu-CLI-v0.14.0-linux-x64.tar.gz"
-      sha256 "baf9a742d5f4760ea2f54fa667ff17ad0da4b0e4c28c38700c59e0308bbb9f39"
+      url "https://github.com/cloveric/tarovoice/releases/download/v0.15.0/QingYu-CLI-v0.15.0-linux-x64.tar.gz"
+      sha256 "f324f92eccd5eeed2e97fba2e6f00e5d4e59f9adb1ffc11bfec460f9e7340065"
     end
     on_arm do
-      url "https://github.com/cloveric/tarovoice/releases/download/v0.14.0/QingYu-CLI-v0.14.0-linux-arm64.tar.gz"
-      sha256 "c967fe64c76ad4cc77e15af24bcba6f726e7f0a84346d8bfbad834c9e3b1c38c"
+      url "https://github.com/cloveric/tarovoice/releases/download/v0.15.0/QingYu-CLI-v0.15.0-linux-arm64.tar.gz"
+      sha256 "cd633dd8d9f15fbb46f87261c1f56b474ea13ebfabcca1e87cd451c9a578c2b9"
     end
   end
 
   def install
     bin.install "qingyu-cli"
     if OS.linux?
-      pkgshare.install "sensevoice-worker.cjs", "xasr-worker.cjs"
+      pkgshare.install "sensevoice-worker.cjs", "tinyasr-worker.cjs", "xasr-worker.cjs"
       doc.install "LINUX.md"
     end
   end
