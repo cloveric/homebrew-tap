@@ -57,7 +57,7 @@ class TarovoiceCli < Formula
   def install
     bin.install "qingyu-cli"
     if OS.linux?
-      pkgshare.install "sensevoice-worker.cjs", "xasr-worker.cjs"
+      pkgshare.install "sensevoice-worker.cjs", "tinyasr-worker.cjs", "xasr-worker.cjs"
       doc.install "LINUX.md"
     end
   end
